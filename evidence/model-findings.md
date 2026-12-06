@@ -1,0 +1,2 @@
+# Live model findings — pending user run
+No model API credentials were available in the packaging environment. The included sample dataset has no model responses. Run real authorised evaluations on your laptop, export all evidence, then run scripts/summarize_evidence.py on that archive. Preserve prior real experiment exports separately. Never substitute test doubles or illustrative screenshots for live results.

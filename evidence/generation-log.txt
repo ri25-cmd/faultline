@@ -1,0 +1,1 @@
+Generated 15 groups, 60 distinct model-input PNGs. Five families, three levels per family (L2–L4), four variants per group. Dual mathematical and raster validation passed for every task. No model evaluations performed in packaging environment.

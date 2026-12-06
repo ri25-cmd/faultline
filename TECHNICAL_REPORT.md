@@ -1,0 +1,21 @@
+# FAULTLINE — Technical report (v0.3)
+
+**Track 2: Visual Problem & Model Evaluation.**
+
+## Problem and intended user
+Multimodal model aggregate accuracy does not establish sensitivity to meaningful visual edits or invariance to irrelevant layout changes. AI evaluation engineers need reusable tests with independently established answers and evidence of failures. FAULTLINE provides this for synthetic directed signal networks. Potential extensions include technical diagrams and routing schematics, but real-domain validation has not been performed.
+
+## Method
+Generate a seeded graph and a question belonging to one of five families: reachability, shortest path, reachable-unit count, round-trip connectivity and single-link resilience. Select an add, remove or reverse mutation only if the reference answer changes. Render original and mutated topologies in two layouts, including nonuniform spacing for advanced families. Model input PNGs contain only the neutral graph and legend. Compare the four independently issued model responses. Graph traversal provides reference answers and a separate matrix/transitive-closure method checks them. A raster sampling check recovers arrow directions at known geometric anchors and confirms the topology and answer; it does not independently recognise text labels or prove real-world image validity. Export exact image hashes, metadata and live observations. Bounded reduction retests wrong responses and attempts edge removal while preserving the answer. The result is local, not globally minimal.
+
+## Evaluation design
+For each selected group, send the same question separately with each image. Optional structured and question-only baselines identify possible visual bottlenecks or answer bias. Record model ID, reported response model, time, raw and parsed answer, expected answer, correctness, latency, usage if provided, and SHA-256 of the actual image. API errors are excluded from accuracy; invalid answer formats are incorrect. A matched semantic or layout pair succeeds only when both answers are correct; joint reliability requires all four correct. Results are persisted locally and can be exported across seeds and difficulties. Difficulty sweep observes L2–L4 for a selected seed and reasoning family; it does not establish a general threshold.
+
+## Evidence
+The included sample archive has 60 PNG tasks across 15 groups, five families and three levels (L2–L4), generated and validated without an LLM. Automated tests are recorded in `evidence/test-results.txt`. Test-double records exercise HTTP persistence/export only in a temporary test directory and are not real observations. No live model API key is available in the packaging environment. Include your real `faultline-live-evidence.zip` and run `python scripts/summarize_evidence.py faultline-live-evidence.zip` from the project folder to generate the actual findings. Do not report the sample dataset as a model experiment. If using old model results, export and label the original archive separately.
+
+## Practical impact and boundaries
+Innodata and AI quality teams could extend a deterministic task factory to create repeatable regression cases. This implementation provides a demonstrable research method, not a validated industrial safety tool. The task grammar uses directed grid networks; it is not unrestricted technical drawing interpretation. The alternate layouts retain graph semantics but cover a limited family. Small pilots cannot support broad model ranking or causal claims about internal cognition. Human review and evaluation on held-out graph families and real diagrams are future work. Browser navigation was blocked in the packaging environment; Docker is provided but was not run here. No first-prize outcome or commercial adoption is guaranteed.
+
+## Implementation and reuse
+Python, Pillow, requests, FastAPI, Uvicorn, pytest, httpx, native HTML/CSS/JS. ChatGPT assistance; declare any later Codex or other agent changes and actual evaluated models. No external dataset is required. No API key is included. Source and execution instructions are in README.md. The technical guide identifies Harbor and starter repositories as Track 1 requirements; this is a Track 2 project. Portal clarification/template confirmation remains the team's responsibility.
